@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>梦想大学 - 招生导览</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+</head>
+<body>
+  <!-- ========== 顶部导航 ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-icon">🎓</span>
+        <span class="logo-text" id="navSchoolName">梦想大学</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <!-- JS 动态生成 -->
+      </div>
+      <div class="nav-ad" id="navAd">
+        <!-- 导航栏广告位 -->
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== Hero 首屏 ========== -->
+  <section class="hero" id="hero">
+    <div class="hero-slider" id="heroSlider">
+      <!-- JS 动态生成轮播 -->
+    </div>
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <h1 class="hero-title" id="heroTitle">梦想从这里启航</h1>
+        <p class="hero-subtitle" id="heroSubtitle">2026年秋季招生火热进行中</p>
+        <a href="#enroll" class="hero-btn">立即报名 →</a>
+      </div>
+    </div>
+    <!-- Hero 广告浮窗 -->
+    <div class="hero-ad-float" id="heroAdFloat">
+      <!-- JS 动态生成 -->
+    </div>
+    <!-- 轮播指示器 -->
+    <div class="hero-dots" id="heroDots"></div>
+    <!-- 滚动提示 -->
+    <div class="scroll-hint">
+      <span>向下滚动探索校园</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ========== 校园环境 ========== -->
+  <section class="section" id="campus">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" id="campusTitle">🏫 校园环境</h2>
+        <p class="section-subtitle" id="campusSubtitle">每一处都是风景，每一刻都是青春</p>
+      </div>
+      <!-- 校园广告横幅 -->
+      <div class="ad-banner campus-ad" id="campusAd"></div>
+      <div class="campus-grid" id="campusGrid">
+        <!-- JS 动态生成卡片 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 宿舍生活 ========== -->
+  <section class="section section-alt" id="dormitory">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" id="dormTitle">🏠 宿舍生活</h2>
+        <p class="section-subtitle" id="dormSubtitle">温馨舒适的第二个家</p>
+      </div>
+      <div class="dorm-tabs" id="dormTabs">
+        <!-- JS 动态生成 tab -->
+      </div>
+      <div class="dorm-content" id="dormContent">
+        <!-- JS 动态生成宿舍详情 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 食堂美食 ========== -->
+  <section class="section" id="canteen">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" id="canteenTitle">🍜 食堂美食</h2>
+        <p class="section-subtitle" id="canteenSubtitle">天南海北的味道，承包你的胃</p>
+      </div>
+      <div class="canteen-wrapper">
+        <div class="canteen-grid" id="canteenGrid">
+          <!-- JS 动态生成瀑布流 -->
+        </div>
+        <!-- 侧边栏广告 -->
+        <div class="canteen-sidebar" id="canteenSidebar">
+          <!-- JS 动态生成 -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 周边商圈 ========== -->
+  <section class="section section-alt" id="surroundings">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" id="surroundTitle">🛍️ 周边商圈</h2>
+        <p class="section-subtitle" id="surroundSubtitle">走出校门，生活同样精彩</p>
+      </div>
+      <div class="surround-grid" id="surroundGrid">
+        <!-- JS 动态生成 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 在线报名 ========== -->
+  <section class="section" id="enroll">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">📝 在线报名</h2>
+        <p class="section-subtitle" id="enrollSubtitle">留下你的信息，招生老师将在24小时内联系你</p>
+      </div>
+      <div class="enroll-wrapper">
+        <form class="enroll-form" id="enrollForm">
+          <!-- JS 动态生成表单 -->
+        </form>
+        <div class="enroll-side">
+          <div class="enroll-info-card">
+            <h3>📞 招生热线</h3>
+            <p class="hotline" id="contactPhone">400-888-0000</p>
+            <p>工作日 8:00-17:30</p>
+          </div>
+          <div class="enroll-info-card">
+            <h3>📍 来校参观</h3>
+            <p id="contactAddress">XX省XX市XX区大学路1号</p>
+            <p>提前预约可享校园导览</p>
+          </div>
+          <!-- 表单旁广告 -->
+          <div class="enroll-ad" id="enrollAd"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 图片灯箱 ========== -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">&times;</button>
+    <button class="lightbox-prev" id="lightboxPrev">&#10094;</button>
+    <button class="lightbox-next" id="lightboxNext">&#10095;</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- ========== 页脚 ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>🎓 <span id="footerSchoolName">梦想大学</span></h4>
+          <p id="footerCopyright">© 2026 梦想大学 版权所有</p>
+        </div>
+        <div class="footer-col">
+          <h4>联系我们</h4>
+          <p>📞 <span id="footerPhone">400-888-0000</span></p>
+          <p>📧 <span id="footerEmail">admissions@dream.edu.cn</span></p>
+          <p>📍 <span id="footerAddress">XX省XX市XX区大学路1号</span></p>
+        </div>
+        <div class="footer-col">
+          <h4>快捷入口</h4>
+          <div class="footer-links" id="footerLinks">
+            <!-- JS 动态生成 -->
+          </div>
+        </div>
+        <div class="footer-col footer-ad-col">
+          <h4>广告合作</h4>
+          <p>本站广告位火热招租中</p>
+          <p>联系方式：ad@dream.edu.cn</p>
+          <div class="footer-ad-slot" id="footerAdSlot"></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p id="footerBottomText">校园导览 · 招生助手 · 校园经济平台</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== 移动端底部广告 ========== -->
+  <div class="mobile-bottom-ad" id="mobileBottomAd">
+    <!-- JS 动态生成 -->
+  </div>
+
+  <!-- ========== 回到顶部 ========== -->
+  <button class="back-to-top" id="backToTop" aria-label="回到顶部">↑</button>
+
+  <script src="main.js"></script>
+</body>
+</html>

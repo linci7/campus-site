@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理后台 - 校园招生导览</title>
+  <style>
+    :root {
+      --primary: #6C5CE7;
+      --primary-light: #A29BFE;
+      --bg: #F0F2F5;
+      --card: #fff;
+      --text: #2D3436;
+      --text-light: #636E72;
+      --border: #E0E0E8;
+      --success: #00B894;
+      --danger: #E17055;
+      --warning: #FDCB6E;
+      --radius: 12px;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: 'PingFang SC','Microsoft YaHei',system-ui,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+
+    /* 顶部栏 */
+    .admin-header {
+      background: linear-gradient(135deg, var(--primary), #5A4BD1);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(108,92,231,0.3);
+    }
+    .admin-header h1 { font-size: 1.2rem; display:flex; align-items:center; gap:8px; }
+    .admin-header .header-actions { display:flex; gap:10px; }
+    .admin-header button {
+      padding: 8px 18px;
+      border: 2px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .admin-header button:hover { background: rgba(255,255,255,0.2); }
+    .admin-header .btn-save { background: var(--success); border-color: var(--success); }
+    .admin-header .btn-save:hover { background: #00a884; }
+
+    /* 布局 */
+    .admin-layout {
+      display: flex;
+      min-height: calc(100vh - 56px);
+    }
+
+    /* 侧边栏 */
+    .admin-sidebar {
+      width: 220px;
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 16px 0;
+      flex-shrink: 0;
+    }
+    .sidebar-item {
+      padding: 12px 24px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      transition: 0.2s;
+      border-left: 3px solid transparent;
+    }
+    .sidebar-item:hover { background: rgba(108,92,231,0.05); color:var(--primary); }
+    .sidebar-item.active {
+      background: rgba(108,92,231,0.08);
+      color: var(--primary);
+      font-weight: 600;
+      border-left-color: var(--primary);
+    }
+
+    /* 主内容 */
+    .admin-main {
+      flex: 1;
+      padding: 24px;
+      max-width: 960px;
+    }
+
+    .panel { display:none; }
+    .panel.active { display:block; }
+
+    .panel-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 表单 */
+    .form-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+    }
+    .form-card h3 {
+      font-size: 1rem;
+      margin-bottom: 16px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .form-row.full { grid-template-columns: 1fr; }
+    .form-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-light);
+    }
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      transition: 0.2s;
+      background: #FAFAFC;
+    }
+    .form-field input:focus,
+    .form-field textarea:focus,
+    .form-field select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(108,92,231,0.1);
+      background: #fff;
+    }
+    .form-field textarea { min-height: 80px; resize: vertical; }
+
+    /* 开关 */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity:0; width:0; height:0; }
+    .switch .slider {
+      position: absolute;
+      inset: 0;
+      background: #ccc;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .switch .slider::before {
+      content: '';
+      position: absolute;
+      width: 18px; height: 18px;
+      left: 3px; top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+    .switch input:checked + .slider { background: var(--primary); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+    .switch-label { font-size: 0.9rem; font-weight: 500; }
+
+    /* 列表项 */
+    .list-item {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .list-item img {
+      width: 80px; height: 60px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #f0f0f5;
+    }
+    .list-item-info { flex:1; }
+    .list-item-info h4 { font-size: 0.95rem; }
+    .list-item-info p { font-size: 0.8rem; color: var(--text-light); }
+    .list-item-actions { display:flex; gap:8px; }
+
+    .btn {
+      padding: 6px 14px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-primary { background:var(--primary); color:#fff; }
+    .btn-primary:hover { background:#5A4BD1; }
+    .btn-danger { background:var(--danger); color:#fff; }
+    .btn-danger:hover { background:#d35400; }
+    .btn-outline { background:transparent; border:1.5px solid var(--border); color:var(--text-light); }
+    .btn-outline:hover { border-color:var(--primary); color:var(--primary); }
+
+    .add-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      background: rgba(108,92,231,0.08);
+      color: var(--primary);
+      border: 2px dashed var(--primary-light);
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 8px;
+    }
+    .add-btn:hover { background: rgba(108,92,231,0.15); }
+
+    /* 提示 */
+    .tip {
+      padding: 12px 16px;
+      background: #FFF8E1;
+      border-left: 3px solid var(--warning);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.85rem;
+      color: #856404;
+      margin-bottom: 16px;
+    }
+    .tip strong { color: #6d4c00; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 14px 24px;
+      background: var(--success);
+      color: #fff;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 4px 20px rgba(0,184,148,0.3);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: 0.3s;
+      z-index: 200;
+    }
+    .toast.show { transform:translateY(0); opacity:1; }
+
+    /* 预览 iframe */
+    .preview-frame {
+      width: 100%;
+      height: calc(100vh - 56px);
+      border: none;
+      background: #fff;
+    }
+
+    /* JSON 编辑器 */
+    .json-editor {
+      width: 100%;
+      min-height: 500px;
+      font-family: 'Fira Code', 'Consolas', monospace;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      padding: 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background: #1e1e2e;
+      color: #cdd6f4;
+      resize: vertical;
+    }
+
+    @media (max-width: 768px) {
+      .admin-sidebar { display: none; }
+      .admin-main { padding: 16px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="admin-header">
+    <h1>🎓 管理后台</h1>
+    <div class="header-actions">
+      <button onclick="openPreview()">👁️ 预览网站</button>
+      <button onclick="exportJSON()">📥 导出配置</button>
+      <button onclick="importJSON()">📤 导入配置</button>
+      <button class="btn-save" onclick="saveAll()">💾 保存并发布</button>
+    </div>
+  </header>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="sidebar">
+      <div class="sidebar-item active" data-panel="site">⚙️ 网站基本设置</div>
+      <div class="sidebar-item" data-panel="hero">🖼️ 首屏轮播</div>
+      <div class="sidebar-item" data-panel="campus">🏫 校园环境</div>
+      <div class="sidebar-item" data-panel="dorm">🏠 宿舍生活</div>
+      <div class="sidebar-item" data-panel="canteen">🍜 食堂美食</div>
+      <div class="sidebar-item" data-panel="surround">🛍️ 周边商圈</div>
+      <div class="sidebar-item" data-panel="ads">📢 广告管理</div>
+      <div class="sidebar-item" data-panel="enroll">📝 报名表单</div>
+      <div class="sidebar-item" data-panel="json">🔧 JSON 编辑器</div>
+      <div class="sidebar-item" data-panel="submissions">📋 报名记录</div>
+    </aside>
+
+    <main class="admin-main" id="mainContent">
+      <!-- JS 动态渲染 -->
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <input type="file" id="importFile" accept=".json" style="display:none">
+
+  <script>
+    // ========== 全局数据 ==========
+    let DATA = null;
+
+    async function init() {
+      try {
+        const saved = localStorage.getItem('campus-site-data');
+        if (saved) {
+          DATA = JSON.parse(saved);
+        } else {
+          const resp = await fetch('site-data.json');
+          DATA = await resp.json();
+        }
+      } catch (e) {
+        DATA = getDefaultData();
+      }
+      renderPanel('site');
+      initSidebar();
+    }
+
+    function getDefaultData() {
+      return { site:{schoolName:'',slogan:'',subtitle:'',logoText:'',footerText:'',contactPhone:'',contactEmail:'',contactAddress:''},hero:[],campus:{title:'',subtitle:'',cards:[]},dormitory:{title:'',subtitle:'',rooms:[]},canteen:{title:'',subtitle:'',priceRange:'',items:[]},surroundings:{title:'',subtitle:'',places:[]},ads:{enabled:true},nav:[],enroll:{title:'',subtitle:'',fields:[]}};
+    }
+
+    // ========== 侧边栏 ==========
+    function initSidebar() {
+      document.querySelectorAll('.sidebar-item').forEach(item => {
+        item.addEventListener('click', () => {
+          document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+          item.classList.add('active');
+          renderPanel(item.dataset.panel);
+        });
+      });
+    }
+
+    // ========== 渲染面板 ==========
+    function renderPanel(panel) {
+      const main = document.getElementById('mainContent');
+      switch(panel) {
+        case 'site': renderSitePanel(main); break;
+        case 'hero': renderHeroPanel(main); break;
+        case 'campus': renderCampusPanel(main); break;
+        case 'dorm': renderDormPanel(main); break;
+        case 'canteen': renderCanteenPanel(main); break;
+        case 'surround': renderSurroundPanel(main); break;
+        case 'ads': renderAdsPanel(main); break;
+        case 'enroll': renderEnrollPanel(main); break;
+        case 'json': renderJSONPanel(main); break;
+        case 'submissions': renderSubmissionsPanel(main); break;
+      }
+    }
+
+    // ========== 基本设置 ==========
+    function renderSitePanel(main) {
+      const s = DATA.site;
+      main.innerHTML = `
+        <h2 class="panel-title">⚙️ 网站基本设置</h2>
+        <div class="tip"><strong>提示：</strong>修改后点击右上角"保存并发布"按钮生效</div>
+        <div class="form-card">
+          <h3>🏫 学校信息</h3>
+          <div class="form-row">
+            <div class="form-field"><label>学校名称</label><input id="s_name" value="${esc(s.schoolName)}"></div>
+            <div class="form-field"><label>Logo 文字</label><input id="s_logo" value="${esc(s.logoText)}"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>主标语</label><input id="s_slogan" value="${esc(s.slogan)}"></div>
+            <div class="form-field"><label>副标语</label><input id="s_subtitle" value="${esc(s.subtitle)}"></div>
+          </div>
+          <div class="form-row full">
+            <div class="form-field"><label>页脚版权文字</label><input id="s_footer" value="${esc(s.footerText)}"></div>
+          </div>
+        </div>
+        <div class="form-card">
+          <h3>📞 联系方式</h3>
+          <div class="form-row">
+            <div class="form-field"><label>招生电话</label><input id="s_phone" value="${esc(s.contactPhone)}"></div>
+            <div class="form-field"><label>邮箱</label><input id="s_email" value="${esc(s.contactEmail)}"></div>
+          </div>
+          <div class="form-row full">
+            <div class="form-field"><label>学校地址</label><input id="s_address" value="${esc(s.contactAddress)}"></div>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="saveSite()">保存基本设置</button>`;
+    }
+
+    function saveSite() {
+      DATA.site.schoolName = v('s_name');
+      DATA.site.logoText = v('s_logo');
+      DATA.site.slogan = v('s_slogan');
+      DATA.site.subtitle = v('s_subtitle');
+      DATA.site.footerText = v('s_footer');
+      DATA.site.contactPhone = v('s_phone');
+      DATA.site.contactEmail = v('s_email');
+      DATA.site.contactAddress = v('s_address');
+      toast('基本设置已保存');
+    }
+
+    // ========== 首屏轮播 ==========
+    function renderHeroPanel(main) {
+      main.innerHTML = `
+        <h2 class="panel-title">🖼️ 首屏轮播图</h2>
+        <div class="tip"><strong>图片路径：</strong>将图片放入 <code>images/</code> 文件夹，然后填写相对路径如 <code>images/hero-1.jpg</code>。留空则使用 picsum 随机图。</div>
+        <div id="heroList">${DATA.hero.map((h,i) => heroItemHTML(h,i)).join('')}</div>
+        <button class="add-btn" onclick="addHero()">＋ 添加轮播图</button>
+        <div style="margin-top:16px"><button class="btn btn-primary" onclick="saveHero()">保存轮播设置</button></div>`;
+    }
+
+    function heroItemHTML(h, i) {
+      return `<div class="list-item">
+        <img src="${h.image || h.fallback}" onerror="this.src='${h.fallback}'">
+        <div class="list-item-info">
+          <div class="form-field"><label>本地图片路径</label><input class="hero-img" data-i="${i}" value="${esc(h.image||'')}"></div>
+          <div class="form-field"><label>备用图URL</label><input class="hero-fb" data-i="${i}" value="${esc(h.fallback||'')}"></div>
+          <div class="form-field"><label>图片描述</label><input class="hero-alt" data-i="${i}" value="${esc(h.alt||'')}"></div>
+        </div>
+        <div class="list-item-actions">
+          <button class="btn btn-danger" onclick="removeHero(${i})">删除</button>
+        </div>
+      </div>`;
+    }
+
+    function addHero() {
+      DATA.hero.push({image:'',fallback:'https://picsum.photos/seed/new'+Date.now()+'/1920/800',alt:'新图片'});
+      renderHeroPanel(document.getElementById('mainContent'));
+    }
+
+    function removeHero(i) {
+      if (confirm('确定删除这张轮播图？')) {
+        DATA.hero.splice(i, 1);
+        renderHeroPanel(document.getElementById('mainContent'));
+      }
+    }
+
+    function saveHero() {
+      document.querySelectorAll('.hero-img').forEach(el => { DATA.hero[el.dataset.i].image = el.value; });
+      document.querySelectorAll('.hero-fb').forEach(el => { DATA.hero[el.dataset.i].fallback = el.value; });
+      document.querySelectorAll('.hero-alt').forEach(el => { DATA.hero[el.dataset.i].alt = el.value; });
+      toast('轮播图已保存');
+    }
+
+    // ========== 校园环境 ==========
+    function renderCampusPanel(main) {
+      const c = DATA.campus;
+      main.innerHTML = `
+        <h2 class="panel-title">🏫 校园环境</h2>
+        <div class="form-card">
+          <div class="form-row">
+            <div class="form-field"><label>板块标题</label><input id="c_title" value="${esc(c.title)}"></div>
+            <div class="form-field"><label>板块副标题</label><input id="c_subtitle" value="${esc(c.subtitle)}"></div>
+          </div>
+        </div>
+        <div id="campusList">${c.cards.map((card,i) => campusItemHTML(card,i)).join('')}</div>
+        <button class="add-btn" onclick="addCampusCard()">＋ 添加校园卡片</button>
+        <div style="margin-top:16px"><button class="btn btn-primary" onclick="saveCampus()">保存校园环境</button></div>`;
+    }
+
+    function campusItemHTML(card, i) {
+      return `<div class="list-item">
+        <img src="${card.image || card.fallback}" onerror="this.src='${card.fallback}'">
+        <div class="list-item-info">
+          <div class="form-row">
+            <div class="form-field"><label>标题</label><input class="cc-title" data-i="${i}" value="${esc(card.title)}"></div>
+            <div class="form-field"><label>描述</label><input class="cc-desc" data-i="${i}" value="${esc(card.desc)}"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>本地图片</label><input class="cc-img" data-i="${i}" value="${esc(card.image||'')}"></div>
+            <div class="form-field"><label>备用图URL</label><input class="cc-fb" data-i="${i}" value="${esc(card.fallback||'')}"></div>
+          </div>
+        </div>
+        <div class="list-item-actions"><button class="btn btn-danger" onclick="removeCampusCard(${i})">删除</button></div>
+      </div>`;
+    }
+
+    function addCampusCard() {
+      DATA.campus.cards.push({title:'新地点',desc:'描述',image:'',fallback:'https://picsum.photos/seed/new'+Date.now()+'/600/400'});
+      renderCampusPanel(document.getElementById('mainContent'));
+    }
+
+    function removeCampusCard(i) {
+      if (confirm('确定删除？')) { DATA.campus.cards.splice(i,1); renderCampusPanel(document.getElementById('mainContent')); }
+    }
+
+    function saveCampus() {
+      DATA.campus.title = v('c_title');
+      DATA.campus.subtitle = v('c_subtitle');
+      document.querySelectorAll('.cc-title').forEach(el => { DATA.campus.cards[el.dataset.i].title = el.value; });
+      document.querySelectorAll('.cc-desc').forEach(el => { DATA.campus.cards[el.dataset.i].desc = el.value; });
+      document.querySelectorAll('.cc-img').forEach(el => { DATA.campus.cards[el.dataset.i].image = el.value; });
+      document.querySelectorAll('.cc-fb').forEach(el => { DATA.campus.cards[el.dataset.i].fallback = el.value; });
+      toast('校园环境已保存');
+    }
+
+    // ========== 宿舍生活 ==========
+    function renderDormPanel(main) {
+      const d = DATA.dormitory;
+      main.innerHTML = `
+        <h2 class="panel-title">🏠 宿舍生活</h2>
+        <div class="form-card">
+          <div class="form-row">
+            <div class="form-field"><label>板块标题</label><input id="d_title" value="${esc(d.title)}"></div>
+            <div class="form-field"><label>板块副标题</label><input id="d_subtitle" value="${esc(d.subtitle)}"></div>
+          </div>
+        </div>
+        ${d.rooms.map((room,ri) => `
+          <div class="form-card">
+            <h3>🛏️ ${room.name} <button class="btn btn-danger" style="margin-left:auto" onclick="removeRoom(${ri})">删除房型</button></h3>
+            <div class="form-row">
+              <div class="form-field"><label>房型名称</label><input class="dr-name" data-ri="${ri}" value="${esc(room.name)}"></div>
+              <div class="form-field"><label>描述</label><input class="dr-desc" data-ri="${ri}" value="${esc(room.desc)}"></div>
+            </div>
+            <div class="form-field"><label>设施（逗号分隔）</label><input class="dr-fac" data-ri="${ri}" value="${esc(room.facilities.join(','))}"></div>
+            <h4 style="margin:12px 0 8px;font-size:0.9rem">📷 图片列表</h4>
+            ${room.images.map((img,ii) => `
+              <div class="list-item" style="padding:10px 14px">
+                <img src="${img.image||img.fallback}" style="width:60px;height:45px" onerror="this.src='${img.fallback}'">
+                <div class="list-item-info">
+                  <div class="form-row" style="margin-bottom:0">
+                    <div class="form-field"><label>本地图片</label><input class="dr-img" data-ri="${ri}" data-ii="${ii}" value="${esc(img.image||'')}"></div>
+                    <div class="form-field"><label>描述</label><input class="dr-alt" data-ri="${ri}" data-ii="${ii}" value="${esc(img.alt||'')}"></div>
+                  </div>
+                </div>
+                <button class="btn btn-danger" onclick="removeDormImg(${ri},${ii})">×</button>
+              </div>
+            `).join('')}
+            <button class="add-btn" onclick="addDormImg(${ri})">＋ 添加图片</button>
+          </div>
+        `).join('')}
+        <button class="add-btn" onclick="addRoom()">＋ 添加新房型</button>
+        <div style="margin-top:16px"><button class="btn btn-primary" onclick="saveDorm()">保存宿舍设置</button></div>`;
+    }
+
+    function addRoom() {
+      DATA.dormitory.rooms.push({id:'room_'+Date.now(),name:'新房型',desc:'描述',facilities:['空调','独卫'],images:[]});
+      renderDormPanel(document.getElementById('mainContent'));
+    }
+
+    function removeRoom(ri) {
+      if (confirm('确定删除此房型？')) { DATA.dormitory.rooms.splice(ri,1); renderDormPanel(document.getElementById('mainContent')); }
+    }
+
+    function addDormImg(ri) {
+      DATA.dormitory.rooms[ri].images.push({image:'',fallback:'https://picsum.photos/seed/dorm'+Date.now()+'/600/400',alt:'新图片'});
+      renderDormPanel(document.getElementById('mainContent'));
+    }
+
+    function removeDormImg(ri, ii) {
+      DATA.dormitory.rooms[ri].images.splice(ii,1);
+      renderDormPanel(document.getElementById('mainContent'));
+    }
+
+    function saveDorm() {
+      DATA.dormitory.title = v('d_title');
+      DATA.dormitory.subtitle = v('d_subtitle');
+      document.querySelectorAll('.dr-name').forEach(el => { DATA.dormitory.rooms[el.dataset.ri].name = el.value; });
+      document.querySelectorAll('.dr-desc').forEach(el => { DATA.dormitory.rooms[el.dataset.ri].desc = el.value; });
+      document.querySelectorAll('.dr-fac').forEach(el => { DATA.dormitory.rooms[el.dataset.ri].facilities = el.value.split(',').map(s=>s.trim()).filter(Boolean); });
+      document.querySelectorAll('.dr-img').forEach(el => { DATA.dormitory.rooms[el.dataset.ri].images[el.dataset.ii].image = el.value; });
+      document.querySelectorAll('.dr-alt').forEach(el => { DATA.dormitory.rooms[el.dataset.ri].images[el.dataset.ii].alt = el.value; });
+      toast('宿舍设置已保存');
+    }
+
+    // ========== 食堂美食 ==========
+    function renderCanteenPanel(main) {
+      const c = DATA.canteen;
+      main.innerHTML = `
+        <h2 class="panel-title">🍜 食堂美食</h2>
+        <div class="form-card">
+          <div class="form-row">
+            <div class="form-field"><label>板块标题</label><input id="ct_title" value="${esc(c.title)}"></div>
+            <div class="form-field"><label>副标题</label><input id="ct_sub" value="${esc(c.subtitle)}"></div>
+          </div>
+          <div class="form-row full">
+            <div class="form-field"><label>价格区间提示</label><input id="ct_price" value="${esc(c.priceRange)}"></div>
+          </div>
+        </div>
+        <div id="foodList">${c.items.map((item,i) => foodItemHTML(item,i)).join('')}</div>
+        <button class="add-btn" onclick="addFood()">＋ 添加菜品</button>
+        <div style="margin-top:16px"><button class="btn btn-primary" onclick="saveCanteen()">保存食堂设置</button></div>`;
+    }
+
+    function foodItemHTML(item, i) {
+      return `<div class="list-item">
+        <img src="${item.image||item.fallback}" onerror="this.src='${item.fallback}'">
+        <div class="list-item-info">
+          <div class="form-row">
+            <div class="form-field"><label>菜名</label><input class="cf-name" data-i="${i}" value="${esc(item.name)}"></div>
+            <div class="form-field"><label>价格</label><input class="cf-price" data-i="${i}" value="${esc(item.price)}"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>描述</label><input class="cf-desc" data-i="${i}" value="${esc(item.desc)}"></div>
+            <div class="form-field"><label>档口</label><input class="cf-stall" data-i="${i}" value="${esc(item.stall)}"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>本地图片</label><input class="cf-img" data-i="${i}" value="${esc(item.image||'')}"></div>
+            <div class="form-field"><label>备用图URL</label><input class="cf-fb" data-i="${i}" value="${esc(item.fallback||'')}"></div>
+          </div>
+        </div>
+        <button class="btn btn-danger" onclick="removeFood(${i})">×</button>
+      </div>`;
+    }
+
+    function addFood() {
+      DATA.canteen.items.push({name:'新菜品',desc:'描述',price:'¥10-15',image:'',fallback:'https://picsum.photos/seed/food'+Date.now()+'/400/300',stall:'一楼·新档口'});
+      renderCanteenPanel(document.getElementById('mainContent'));
+    }
+
+    function removeFood(i) {
+      if (confirm('确定删除？')) { DATA.canteen.items.splice(i,1); renderCanteenPanel(document.getElementById('mainContent')); }
+    }
+
+    function saveCanteen() {
+      DATA.canteen.title = v('ct_title');
+      DATA.canteen.subtitle = v('ct_sub');
+      DATA.canteen.priceRange = v('ct_price');
+      document.querySelectorAll('.cf-name').forEach(el => { DATA.canteen.items[el.dataset.i].name = el.value; });
+      document.querySelectorAll('.cf-price').forEach(el => { DATA.canteen.items[el.dataset.i].price = el.value; });
+      document.querySelectorAll('.cf-desc').forEach(el => { DATA.canteen.items[el.dataset.i].desc = el.value; });
+      document.querySelectorAll('.cf-stall').forEach(el => { DATA.canteen.items[el.dataset.i].stall = el.value; });
+      document.querySelectorAll('.cf-img').forEach(el => { DATA.canteen.items[el.dataset.i].image = el.value; });
+      document.querySelectorAll('.cf-fb').forEach(el => { DATA.canteen.items[el.dataset.i].fallback = el.value; });
+      toast('食堂设置已保存');
+    }
+
+    // ========== 周边商圈 ==========
+    function renderSurroundPanel(main) {
+      const s = DATA.surroundings;
+      main.innerHTML = `
+        <h2 class="panel-title">🛍️ 周边商圈</h2>
+        <div class="form-card">
+          <div class="form-row">
+            <div class="form-field"><label>板块标题</label><input id="sr_title" value="${esc(s.title)}"></div>
+            <div class="form-field"><label>副标题</label><input id="sr_sub" value="${esc(s.subtitle)}"></div>
+          </div>
+        </div>
+        <div id="surroundList">${s.places.map((p,i) => surroundItemHTML(p,i)).join('')}</div>
+        <button class="add-btn" onclick="addSurround()">＋ 添加地点</button>
+        <div style="margin-top:16px"><button class="btn btn-primary" onclick="saveSurround()">保存商圈设置</button></div>`;
+    }
+
+    function surroundItemHTML(p, i) {
+      return `<div class="list-item">
+        <img src="${p.image||p.fallback}" onerror="this.src='${p.fallback}'">
+        <div class="list-item-info">
+          <div class="form-row">
+            <div class="form-field"><label>名称</label><input class="sp-name" data-i="${i}" value="${esc(p.name)}"></div>
+            <div class="form-field"><label>描述</label><input class="sp-desc" data-i="${i}" value="${esc(p.desc)}"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>本地图片</label><input class="sp-img" data-i="${i}" value="${esc(p.image||'')}"></div>
+            <div class="form-field"><label>备用图URL</label><input class="sp-fb" data-i="${i}" value="${esc(p.fallback||'')}"></div>
+          </div>
+        </div>
+        <button class="btn btn-danger" onclick="removeSurround(${i})">×</button>
+      </div>`;
+    }
+
+    function addSurround() {
+      DATA.surroundings.places.push({name:'新地点',desc:'描述',image:'',fallback:'https://picsum.photos/seed/shop'+Date.now()+'/600/400'});
+      renderSurroundPanel(document.getElementById('mainContent'));
+    }
+
+    function removeSurround(i) {
+      if (confirm('确定删除？')) { DATA.surroundings.places.splice(i,1); renderSurroundPanel(document.getElementById('mainContent')); }
+    }
+
+    function saveSurround() {
+      DATA.surroundings.title = v('sr_title');
+      DATA.surroundings.subtitle = v('sr_sub');
+      document.querySelectorAll('.sp-name').forEach(el => { DATA.surroundings.places[el.dataset.i].name = el.value; });
+      document.querySelectorAll('.sp-desc').forEach(el => { DATA.surroundings.places[el.dataset.i].desc = el.value; });
+      document.querySelectorAll('.sp-img').forEach(el => { DATA.surroundings.places[el.dataset.i].image = el.value; });
+      document.querySelectorAll('.sp-fb').forEach(el => { DATA.surroundings.places[el.dataset.i].fallback = el.value; });
+      toast('商圈设置已保存');
+    }
+
+    // ========== 广告管理 ==========
+    function renderAdsPanel(main) {
+      const a = DATA.ads;
+      main.innerHTML = `
+        <h2 class="panel-title">📢 广告管理</h2>
+        <div class="tip"><strong>说明：</strong>所有广告默认关闭。开启后填入内容即可在客户端显示。广告位有"推广"标识，符合合规要求。</div>
+
+        <div class="switch-row">
+          <label class="switch"><input type="checkbox" id="ads_global" ${a.enabled?'checked':''}><span class="slider"></span></label>
+          <span class="switch-label">全局广告开关</span>
+        </div>
+
+        ${adSection('导航栏广告', 'navBanner', a.navBanner, [
+          {key:'text',label:'广告文字',ph:'如：新生福利'},
+          {key:'link',label:'链接地址',ph:'https://...'}
+        ])}
+
+        ${adSection('Hero 浮窗广告', 'heroFloat', a.heroFloat, [
+          {key:'title',label:'标题',ph:'如：驾校报名'},
+          {key:'subtitle',label:'副标题',ph:'如：新生专享价'},
+          {key:'link',label:'链接',ph:'https://...'},
+          {key:'image',label:'图片路径',ph:'images/ad-hero.jpg'}
+        ])}
+
+        ${adSection('校园板块横幅广告', 'campusBanner', a.campusBanner, [
+          {key:'title',label:'标题',ph:'如：考研培训'},
+          {key:'subtitle',label:'副标题',ph:'如：名师辅导'},
+          {key:'link',label:'链接',ph:'https://...'},
+          {key:'image',label:'图片路径',ph:'images/ad-banner.jpg'}
+        ])}
+
+        ${adSection('宿舍宽带广告标签', 'dormTag', a.dormTag, [
+          {key:'text',label:'标签文字',ph:'如：校园宽带办理入口'},
+          {key:'link',label:'链接',ph:'https://...'}
+        ])}
+
+        ${adSection('食堂侧边栏广告', 'canteenSidebar', a.canteenSidebar, [
+          {key:'title',label:'标题',ph:'如：外卖红包'},
+          {key:'subtitle',label:'副标题',ph:'如：新人首单立减'},
+          {key:'link',label:'链接',ph:'https://...'},
+          {key:'image',label:'图片路径',ph:'images/ad-food.jpg'}
+        ])}
+
+        ${adSection('商圈广告卡片', 'surroundingsCard', a.surroundingsCard, [
+          {key:'title',label:'标题',ph:'如：校园创业加盟'},
+          {key:'desc',label:'描述',ph:'如：0元开店'},
+          {key:'link',label:'链接',ph:'https://...'},
+          {key:'image',label:'图片路径',ph:'images/ad-join.jpg'}
+        ])}
+
+        ${adSection('报名表单旁广告', 'formFooter', a.formFooter, [
+          {key:'text',label:'广告文字',ph:'如：教育分期贷款'},
+          {key:'link',label:'链接',ph:'https://...'},
+          {key:'disclaimer',label:'合规提示',ph:'如：本服务由第三方提供'}
+        ])}
+
+        ${adSection('移动端底部悬浮广告', 'mobileBottom', a.mobileBottom, [
+          {key:'text',label:'广告文字',ph:'如：新生必看'},
+          {key:'link',label:'链接',ph:'https://...'},
+          {key:'image',label:'图片路径',ph:'images/ad-mobile.jpg'}
+        ])}
+
+        <div style="margin-top:20px"><button class="btn btn-primary" onclick="saveAds()">保存广告设置</button></div>`;
+    }
+
+    function adSection(title, key, data, fields) {
+      data = data || {};
+      return `<div class="form-card">
+        <div class="switch-row">
+          <label class="switch"><input type="checkbox" id="ad_${key}" ${data.enabled?'checked':''}><span class="slider"></span></label>
+          <span class="switch-label"><strong>${title}</strong></span>
+        </div>
+        <div id="ad_fields_${key}" style="display:${data.enabled?'block':'none'}">
+          ${fields.map(f => `
+            <div class="form-row full">
+              <div class="form-field"><label>${f.label}</label><input id="ad_${key}_${f.key}" value="${esc(data[f.key]||'')}" placeholder="${f.ph||''}"></div>
+            </div>
+          `).join('')}
+        </div>
+      </div>`;
+    }
+
+    function saveAds() {
+      DATA.ads.enabled = document.getElementById('ads_global').checked;
+
+      const sections = ['navBanner','heroFloat','campusBanner','dormTag','canteenSidebar','surroundingsCard','formFooter','mobileBottom'];
+      sections.forEach(key => {
+        if (!DATA.ads[key]) DATA.ads[key] = {};
+        DATA.ads[key].enabled = document.getElementById(`ad_${key}`).checked;
+        const fieldsDiv = document.getElementById(`ad_fields_${key}`);
+        if (fieldsDiv) {
+          fieldsDiv.querySelectorAll('input').forEach(input => {
+            const fieldKey = input.id.replace(`ad_${key}_`, '');
+            DATA.ads[key][fieldKey] = input.value;
+          });
+        }
+      });
+
+      toast('广告设置已保存');
+    }
+
+    // 广告开关联动
+    document.addEventListener('change', (e) => {
+      if (e.target.id && e.target.id.startsWith('ad_') && e.target.type === 'checkbox') {
+        const key = e.target.id.replace('ad_', '');
+        const fields = document.getElementById(`ad_fields_${key}`);
+        if (fields) fields.style.display = e.target.checked ? 'block' : 'none';
+      }
+    });
+
+    // ========== 报名表单 ==========
+    function renderEnrollPanel(main) {
+      const e = DATA.enroll;
+      main.innerHTML = `
+        <h2 class="panel-title">📝 报名表单设置</h2>
+        <div class="form-card">
+          <div class="form-row full">
+            <div class="form-field"><label>副标题</label><input id="e_sub" value="${esc(e.subtitle)}"></div>
+          </div>
+        </div>
+        <div class="form-card">
+          <h3>📋 字段列表</h3>
+          <div class="tip"><strong>注意：</strong>字段修改后需要同步更新 index.html 中的表单提交逻辑（当前已预设姓名、手机、意向专业、留言四个字段）</div>
+          ${e.fields.map((f,i) => `
+            <div class="list-item" style="flex-direction:column;align-items:stretch">
+              <div class="form-row">
+                <div class="form-field"><label>字段名</label><input class="ef-name" data-i="${i}" value="${esc(f.name)}"></div>
+                <div class="form-field"><label>标签</label><input class="ef-label" data-i="${i}" value="${esc(f.label)}"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-field"><label>类型</label>
+                  <select class="ef-type" data-i="${i}">
+                    <option value="text" ${f.type==='text'?'selected':''}>文本</option>
+                    <option value="tel" ${f.type==='tel'?'selected':''}>电话</option>
+                    <option value="select" ${f.type==='select'?'selected':''}>下拉选择</option>
+                    <option value="textarea" ${f.type==='textarea'?'selected':''}>文本域</option>
+                  </select>
+                </div>
+                <div class="form-field"><label>占位符</label><input class="ef-ph" data-i="${i}" value="${esc(f.placeholder||'')}"></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <button class="btn btn-primary" onclick="saveEnroll()">保存表单设置</button>`;
+    }
+
+    function saveEnroll() {
+      DATA.enroll.subtitle = v('e_sub');
+      toast('表单设置已保存');
+    }
+
+    // ========== JSON 编辑器 ==========
+    function renderJSONPanel(main) {
+      main.innerHTML = `
+        <h2 class="panel-title">🔧 JSON 编辑器</h2>
+        <div class="tip"><strong>高级模式：</strong>直接编辑 JSON 配置文件。修改后点击"应用更改"保存。</div>
+        <textarea class="json-editor" id="jsonEditor">${JSON.stringify(DATA, null, 2)}</textarea>
+        <div style="margin-top:16px;display:flex;gap:10px">
+          <button class="btn btn-primary" onclick="applyJSON()">✅ 应用更改</button>
+          <button class="btn btn-outline" onclick="formatJSON()">🔄 格式化</button>
+        </div>`;
+    }
+
+    function applyJSON() {
+      try {
+        DATA = JSON.parse(document.getElementById('jsonEditor').value);
+        toast('JSON 已应用');
+      } catch (e) {
+        alert('JSON 格式错误：\n' + e.message);
+      }
+    }
+
+    function formatJSON() {
+      const editor = document.getElementById('jsonEditor');
+      try {
+        editor.value = JSON.stringify(JSON.parse(editor.value), null, 2);
+      } catch (e) {
+        alert('JSON 格式错误');
+      }
+    }
+
+    // ========== 报名记录 ==========
+    function renderSubmissionsPanel(main) {
+      const subs = JSON.parse(localStorage.getItem('campus-enrollments') || '[]');
+      main.innerHTML = `
+        <h2 class="panel-title">📋 报名记录 (${subs.length}条)</h2>
+        ${subs.length === 0 ? '<div class="tip">暂无报名记录。有人通过客户端提交报名后会显示在这里。</div>' :
+          `<div class="form-card">
+            <button class="btn btn-outline" onclick="exportSubmissions()" style="margin-bottom:16px">📥 导出为 CSV</button>
+            <table style="width:100%;border-collapse:collapse;font-size:0.88rem">
+              <thead><tr style="background:#f8f9fa">
+                <th style="padding:10px;text-align:left;border-bottom:2px solid #eee">时间</th>
+                <th style="padding:10px;text-align:left;border-bottom:2px solid #eee">姓名</th>
+                <th style="padding:10px;text-align:left;border-bottom:2px solid #eee">手机</th>
+                <th style="padding:10px;text-align:left;border-bottom:2px solid #eee">意向专业</th>
+                <th style="padding:10px;text-align:left;border-bottom:2px solid #eee">留言</th>
+              </tr></thead>
+              <tbody>
+                ${subs.map(s => `<tr>
+                  <td style="padding:8px 10px;border-bottom:1px solid #f0f0f0">${s.timestamp ? new Date(s.timestamp).toLocaleString('zh-CN') : '-'}</td>
+                  <td style="padding:8px 10px;border-bottom:1px solid #f0f0f0">${esc(s.name||'-')}</td>
+                  <td style="padding:8px 10px;border-bottom:1px solid #f0f0f0">${esc(s.phone||'-')}</td>
+                  <td style="padding:8px 10px;border-bottom:1px solid #f0f0f0">${esc(s.major||'-')}</td>
+                  <td style="padding:8px 10px;border-bottom:1px solid #f0f0f0">${esc(s.message||'-')}</td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>`
+        }`;
+    }
+
+    function exportSubmissions() {
+      const subs = JSON.parse(localStorage.getItem('campus-enrollments') || '[]');
+      if (!subs.length) return alert('暂无数据');
+      let csv = '\uFEFF时间,姓名,手机,意向专业,留言\n';
+      subs.forEach(s => {
+        csv += `"${s.timestamp||''}","${s.name||''}","${s.phone||''}","${s.major||''}","${(s.message||'').replace(/"/g,'""')}"\n`;
+      });
+      const blob = new Blob([csv], {type:'text/csv'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '报名记录_' + new Date().toISOString().slice(0,10) + '.csv';
+      a.click();
+    }
+
+    // ========== 全局操作 ==========
+    function saveAll() {
+      localStorage.setItem('campus-site-data', JSON.stringify(DATA));
+      toast('✅ 全部保存成功！客户端刷新后生效');
+    }
+
+    function openPreview() {
+      const w = window.open('index.html', '_blank');
+      if (!w) alert('请允许弹出窗口以预览网站');
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(DATA, null, 2)], {type:'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'site-data.json';
+      a.click();
+    }
+
+    function importJSON() {
+      const input = document.getElementById('importFile');
+      input.onchange = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            DATA = JSON.parse(ev.target.result);
+            localStorage.setItem('campus-site-data', JSON.stringify(DATA));
+            toast('配置已导入');
+            renderPanel('site');
+          } catch (err) {
+            alert('文件格式错误：' + err.message);
+          }
+        };
+        reader.readAsText(file);
+      };
+      input.click();
+    }
+
+    // ========== 工具 ==========
+    function esc(s) { return (s||'').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+    function v(id) { const el = document.getElementById(id); return el ? el.value : ''; }
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    // ========== 启动 ==========
+    init();
+  </script>
+</body>
+</html>

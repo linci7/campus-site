@@ -1,0 +1,212 @@
+{
+  "site": {
+    "schoolName": "梦想大学",
+    "slogan": "梦想从这里启航",
+    "subtitle": "2026年秋季招生火热进行中",
+    "logoText": "梦想大学",
+    "footerText": "© 2026 梦想大学 版权所有",
+    "contactPhone": "400-888-0000",
+    "contactEmail": "admissions@dream.edu.cn",
+    "contactAddress": "XX省XX市XX区大学路1号"
+  },
+  "hero": [
+    {
+      "image": "images/hero-1.jpg",
+      "fallback": "https://picsum.photos/seed/campus1/1920/800",
+      "alt": "校园全景"
+    },
+    {
+      "image": "images/hero-2.jpg",
+      "fallback": "https://picsum.photos/seed/campus2/1920/800",
+      "alt": "图书馆夜景"
+    },
+    {
+      "image": "images/hero-3.jpg",
+      "fallback": "https://picsum.photos/seed/campus3/1920/800",
+      "alt": "林荫大道"
+    }
+  ],
+  "campus": {
+    "title": "校园环境",
+    "subtitle": "每一处都是风景，每一刻都是青春",
+    "cards": [
+      {
+        "title": "教学楼",
+        "desc": "现代化智慧教室，多媒体教学全覆盖",
+        "image": "images/teach-building.jpg",
+        "fallback": "https://picsum.photos/seed/teach/600/400"
+      },
+      {
+        "title": "图书馆",
+        "desc": "藏书200万册，24小时自习区开放",
+        "image": "images/library.jpg",
+        "fallback": "https://picsum.photos/seed/library/600/400"
+      },
+      {
+        "title": "运动场",
+        "desc": "标准400米跑道，室内体育馆全天候开放",
+        "image": "images/playground.jpg",
+        "fallback": "https://picsum.photos/seed/play/600/400"
+      },
+      {
+        "title": "实验楼",
+        "desc": "先进实验设备，产学研一体化平台",
+        "image": "images/lab.jpg",
+        "fallback": "https://picsum.photos/seed/lab/600/400"
+      },
+      {
+        "title": "林荫道",
+        "desc": "四季花开，漫步校园的诗意时光",
+        "image": "images/avenue.jpg",
+        "fallback": "https://picsum.photos/seed/tree/600/400"
+      },
+      {
+        "title": "学生活动中心",
+        "desc": "社团活动、文艺演出、创业孵化基地",
+        "image": "images/activity.jpg",
+        "fallback": "https://picsum.photos/seed/active/600/400"
+      }
+    ]
+  },
+  "dormitory": {
+    "title": "宿舍生活",
+    "subtitle": "温馨舒适的第二个家",
+    "rooms": [
+      {
+        "id": "quad",
+        "name": "四人间",
+        "desc": "上床下桌，独立卫浴，宽敞明亮",
+        "facilities": ["空调", "独卫", "热水器", "阳台", "衣柜", "书桌"],
+        "images": [
+          {"image": "images/dorm-4-1.jpg", "fallback": "https://picsum.photos/seed/dorm4a/600/400", "alt": "四人间全景"},
+          {"image": "images/dorm-4-2.jpg", "fallback": "https://picsum.photos/seed/dorm4b/600/400", "alt": "四人间书桌"},
+          {"image": "images/dorm-4-3.jpg", "fallback": "https://picsum.photos/seed/dorm4c/600/400", "alt": "独立卫浴"}
+        ]
+      },
+      {
+        "id": "six",
+        "name": "六人间",
+        "desc": "经济实惠，社交氛围浓厚",
+        "facilities": ["空调", "公共卫浴", "热水器", "衣柜", "书桌"],
+        "images": [
+          {"image": "images/dorm-6-1.jpg", "fallback": "https://picsum.photos/seed/dorm6a/600/400", "alt": "六人间全景"},
+          {"image": "images/dorm-6-2.jpg", "fallback": "https://picsum.photos/seed/dorm6b/600/400", "alt": "六人间布局"}
+        ]
+      },
+      {
+        "id": "apartment",
+        "name": "学生公寓",
+        "desc": "酒店式管理，拎包入住",
+        "facilities": ["空调", "独卫", "洗衣机", "冰箱", "WiFi", "24h热水"],
+        "images": [
+          {"image": "images/dorm-apt-1.jpg", "fallback": "https://picsum.photos/seed/dormA1/600/400", "alt": "公寓客厅"},
+          {"image": "images/dorm-apt-2.jpg", "fallback": "https://picsum.photos/seed/dormA2/600/400", "alt": "公寓卧室"},
+          {"image": "images/dorm-apt-3.jpg", "fallback": "https://picsum.photos/seed/dormA3/600/400", "alt": "公寓卫浴"}
+        ]
+      }
+    ]
+  },
+  "canteen": {
+    "title": "食堂美食",
+    "subtitle": "天南海北的味道，承包你的胃",
+    "priceRange": "人均 8-20 元",
+    "items": [
+      {"name": "麻辣香锅", "desc": "自选食材，辣度可调", "price": "¥15-25", "image": "images/food-1.jpg", "fallback": "https://picsum.photos/seed/food1/400/300", "stall": "一楼·川味坊"},
+      {"name": "黄焖鸡米饭", "desc": "招牌酱香，下饭神器", "price": "¥12-18", "image": "images/food-2.jpg", "fallback": "https://picsum.photos/seed/food2/400/300", "stall": "一楼·鲁味轩"},
+      {"name": "铁板饭", "desc": "现点现做，滋滋冒烟", "price": "¥10-15", "image": "images/food-3.jpg", "fallback": "https://picsum.photos/seed/food3/400/300", "stall": "二楼·铁板烧"},
+      {"name": "手擀面", "desc": "筋道面条，浓郁汤底", "price": "¥8-12", "image": "images/food-4.jpg", "fallback": "https://picsum.photos/seed/food4/400/300", "stall": "一楼·面食档"},
+      {"name": "煲仔饭", "desc": "锅巴焦香，粤式风味", "price": "¥12-18", "image": "images/food-5.jpg", "fallback": "https://picsum.photos/seed/food5/400/300", "stall": "二楼·粤味居"},
+      {"name": "水果捞", "desc": "新鲜时令水果，酸奶搭配", "price": "¥8-15", "image": "images/food-6.jpg", "fallback": "https://picsum.photos/seed/food6/400/300", "stall": "一楼·鲜果吧"},
+      {"name": "烤肉饭", "desc": "炭火烤肉，香气扑鼻", "price": "¥13-20", "image": "images/food-7.jpg", "fallback": "https://picsum.photos/seed/food7/400/300", "stall": "二楼·烤肉饭"},
+      {"name": "小笼包", "desc": "皮薄汁多，早餐首选", "price": "¥6-10", "image": "images/food-8.jpg", "fallback": "https://picsum.photos/seed/food8/400/300", "stall": "一楼·早点铺"}
+    ]
+  },
+  "surroundings": {
+    "title": "周边商圈",
+    "subtitle": "走出校门，生活同样精彩",
+    "places": [
+      {"name": "校园超市", "desc": "日用百货、零食饮料一站搞定", "image": "images/shop-1.jpg", "fallback": "https://picsum.photos/seed/shop1/600/400"},
+      {"name": "咖啡书吧", "desc": "自习、社交、下午茶的好去处", "image": "images/shop-2.jpg", "fallback": "https://picsum.photos/seed/shop2/600/400"},
+      {"name": "图文打印", "desc": "论文打印、证件照、海报制作", "image": "images/shop-3.jpg", "fallback": "https://picsum.photos/seed/shop3/600/400"},
+      {"name": "快递驿站", "desc": "四通一达全覆盖，取件方便", "image": "images/shop-4.jpg", "fallback": "https://picsum.photos/seed/shop4/600/400"},
+      {"name": "健身房", "desc": "专业器械，月卡超值", "image": "images/shop-5.jpg", "fallback": "https://picsum.photos/seed/shop5/600/400"},
+      {"name": "台球/KTV", "desc": "周末放松好去处", "image": "images/shop-6.jpg", "fallback": "https://picsum.photos/seed/shop6/600/400"}
+    ]
+  },
+  "ads": {
+    "enabled": true,
+    "heroFloat": {
+      "enabled": false,
+      "title": "",
+      "subtitle": "",
+      "link": "",
+      "image": "",
+      "fallback": ""
+    },
+    "campusBanner": {
+      "enabled": false,
+      "title": "",
+      "subtitle": "",
+      "link": "",
+      "image": "",
+      "fallback": ""
+    },
+    "dormTag": {
+      "enabled": false,
+      "text": "",
+      "link": ""
+    },
+    "canteenSidebar": {
+      "enabled": false,
+      "title": "",
+      "subtitle": "",
+      "link": "",
+      "image": "",
+      "fallback": ""
+    },
+    "surroundingsCard": {
+      "enabled": false,
+      "title": "",
+      "desc": "",
+      "link": "",
+      "image": "",
+      "fallback": ""
+    },
+    "formFooter": {
+      "enabled": false,
+      "text": "",
+      "link": "",
+      "disclaimer": ""
+    },
+    "navBanner": {
+      "enabled": false,
+      "text": "",
+      "link": ""
+    },
+    "mobileBottom": {
+      "enabled": false,
+      "text": "",
+      "link": "",
+      "image": "",
+      "fallback": ""
+    }
+  },
+  "nav": [
+    {"label": "首页", "target": "hero"},
+    {"label": "校园环境", "target": "campus"},
+    {"label": "宿舍生活", "target": "dormitory"},
+    {"label": "食堂美食", "target": "canteen"},
+    {"label": "周边商圈", "target": "surroundings"},
+    {"label": "在线报名", "target": "enroll"}
+  ],
+  "enroll": {
+    "title": "在线报名",
+    "subtitle": "留下你的信息，招生老师将在24小时内联系你",
+    "fields": [
+      {"name": "name", "label": "姓名", "type": "text", "placeholder": "请输入你的姓名", "required": true},
+      {"name": "phone", "label": "手机号", "type": "tel", "placeholder": "请输入手机号", "required": true},
+      {"name": "major", "label": "意向专业", "type": "select", "options": ["计算机科学与技术", "软件工程", "人工智能", "电子信息工程", "工商管理", "会计学", "视觉传达设计", "英语", "法学", "其他"], "required": true},
+      {"name": "message", "label": "留言", "type": "textarea", "placeholder": "有什么想了解的？（选填）", "required": false}
+    ]
+  }
+}
