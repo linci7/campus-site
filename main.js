@@ -25,9 +25,7 @@
 
   async function loadData() {
     try {
-      const saved = localStorage.getItem('campus-site-data');
-      if (saved) return JSON.parse(saved);
-      const r = await fetch('site-data.json');
+      const r = await fetch('site-data.json?v=' + Date.now());
       return await r.json();
     } catch (e) { console.error('加载失败', e); return null; }
   }
