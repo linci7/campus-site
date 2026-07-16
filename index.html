@@ -34,14 +34,13 @@
       <div class="hero-note" id="heroNote">以下内容均为学长亲身体验整理，非学校官方发布</div>
       <div class="hero-actions">
         <a href="#tips" class="btn btn-primary btn-lg">🔥 新生攻略</a>
-        <a href="#contact" class="btn btn-glass btn-lg">💬 联系学长</a>
+        <a href="#campus" class="btn btn-glass btn-lg">👀 看看校园</a>
       </div>
       <div class="hero-scroll">
         <span>往下滑</span>
         <div class="hero-scroll-arrow"></div>
       </div>
     </div>
-    <!-- Hero 广告浮窗 -->
     <div class="hero-ad" id="heroAd"></div>
   </section>
 
@@ -110,46 +109,6 @@
     </div>
   </section>
 
-  <!-- 联系学长 -->
-  <section class="section section-contact" id="contact">
-    <div class="container">
-      <div class="contact-card">
-        <div class="contact-left">
-          <h2 class="contact-title">有问题找学长 🙋‍♂️</h2>
-          <p class="contact-sub" id="contactSub">校园卡、驾校、新生攻略、选专业… 有啥想问的直接加</p>
-          <div class="contact-methods">
-            <div class="contact-item">
-              <span class="contact-icon">💬</span>
-              <div>
-                <div class="contact-label">微信</div>
-                <div class="contact-value" id="wechatVal">linci7</div>
-              </div>
-              <button class="btn btn-copy" onclick="copyText('wechatVal')">复制</button>
-            </div>
-            <div class="contact-item">
-              <span class="contact-icon">📞</span>
-              <div>
-                <div class="contact-label">手机</div>
-                <div class="contact-value" id="phoneVal">17350910159</div>
-              </div>
-              <button class="btn btn-copy" onclick="copyText('phoneVal')">复制</button>
-            </div>
-          </div>
-          <div class="contact-note" id="contactNote">加微信备注「新生」，学长拉你进新生群 🎉</div>
-        </div>
-        <div class="contact-right">
-          <div class="contact-qr">
-            <div class="qr-placeholder">
-              <span>📱</span>
-              <p>放你的微信二维码图片</p>
-              <p class="qr-hint">images/wechat-qr.png</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- 灯箱 -->
   <div class="lightbox" id="lightbox">
     <button class="lb-close" id="lbClose">&times;</button>
@@ -162,6 +121,14 @@
   <!-- 页脚 -->
   <footer class="footer">
     <div class="container">
+      <div class="footer-ask">
+        <p>有其他问题可以咨询学长 💬</p>
+        <div class="footer-ask-info">
+          <span>微信：<strong id="footerWechat">linci7</strong></span>
+          <span class="footer-sep">|</span>
+          <span>手机：<strong id="footerPhone">17350910159</strong></span>
+        </div>
+      </div>
       <div class="footer-inner">
         <div class="footer-left">
           <p class="footer-brand">🎓 福信学长 · 新生攻略站</p>

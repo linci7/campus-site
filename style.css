@@ -415,6 +415,15 @@ img { max-width:100%; height:auto; display:block; }
 }
 .tip-cta:hover { background:rgba(255,255,255,0.3); color:#fff; }
 
+/* 咨询条 - 亮色板块上 */
+.section-ask.on-dark {
+  background:rgba(255,255,255,0.08);
+  border-color:rgba(255,255,255,0.15);
+  color:rgba(255,255,255,0.8);
+}
+.section-ask.on-dark strong { color:var(--yellow); }
+.section-ask.on-dark .ask-sep { color:rgba(255,255,255,0.3); }
+
 /* 广告攻略卡 */
 .tip-card.ad-tip {
   border:2px dashed rgba(255,255,255,0.3);
@@ -467,46 +476,18 @@ img { max-width:100%; height:auto; display:block; }
   color:#fff; border-radius:50px; font-size:0.82rem; font-weight:600;
 }
 
-/* ---------- 联系学长 ---------- */
-.section-contact {
-  background:linear-gradient(180deg, var(--bg) 0%, var(--bg-alt) 100%);
-}
-.contact-card {
-  background:var(--card); border-radius:var(--radius);
-  box-shadow:var(--shadow-lg); overflow:hidden;
-  display:flex; min-height:400px;
-}
-.contact-left { flex:1; padding:48px 40px; display:flex; flex-direction:column; justify-content:center; }
-.contact-right {
-  width:340px; flex-shrink:0;
-  background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  display:flex; align-items:center; justify-content:center;
-  padding:40px;
-}
-.contact-title { font-size:1.6rem; font-weight:900; margin-bottom:8px; }
-.contact-sub { font-size:0.95rem; color:var(--text-light); margin-bottom:28px; }
-.contact-methods { display:flex; flex-direction:column; gap:14px; margin-bottom:20px; }
-.contact-item {
-  display:flex; align-items:center; gap:14px;
-  padding:14px 18px; background:var(--bg-alt);
+/* ---------- 板块底部咨询条 ---------- */
+.section-ask {
+  margin-top:40px; padding:16px 24px;
+  background:linear-gradient(135deg, rgba(108,92,231,0.04), rgba(253,121,168,0.04));
+  border:1px dashed rgba(108,92,231,0.15);
   border-radius:var(--radius-sm);
+  display:flex; align-items:center; justify-content:center;
+  gap:20px; flex-wrap:wrap;
+  font-size:0.88rem; color:var(--text-mid);
 }
-.contact-icon { font-size:1.5rem; flex-shrink:0; }
-.contact-label { font-size:0.78rem; color:var(--text-light); font-weight:500; }
-.contact-value { font-size:1.05rem; font-weight:700; color:var(--text); }
-.contact-note {
-  padding:12px 16px; background:linear-gradient(135deg, rgba(0,184,148,0.06), rgba(0,206,201,0.06));
-  border-radius:var(--radius-xs); font-size:0.85rem; color:var(--green);
-  font-weight:500;
-}
-.contact-qr { text-align:center; }
-.qr-placeholder {
-  background:rgba(255,255,255,0.1); border:2px dashed rgba(255,255,255,0.3);
-  border-radius:var(--radius); padding:40px 24px; color:#fff;
-}
-.qr-placeholder span { font-size:3rem; display:block; margin-bottom:12px; }
-.qr-placeholder p { font-size:0.85rem; opacity:0.8; }
-.qr-hint { font-size:0.72rem; opacity:0.5; margin-top:6px; font-family:monospace; }
+.section-ask strong { color:var(--purple); font-weight:700; }
+.section-ask .ask-sep { color:var(--text-light); }
 
 /* ---------- 灯箱 ---------- */
 .lightbox {
@@ -540,11 +521,21 @@ img { max-width:100%; height:auto; display:block; }
 /* ---------- 页脚 ---------- */
 .footer {
   background:linear-gradient(135deg, #1a1a2e, #16213e);
-  color:rgba(255,255,255,0.7); padding:40px 0;
+  color:rgba(255,255,255,0.7); padding:0 0 30px;
 }
+.footer-ask {
+  padding:28px 20px;
+  text-align:center;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  margin-bottom:28px;
+}
+.footer-ask p { font-size:1rem; font-weight:600; color:#fff; margin-bottom:8px; }
+.footer-ask-info { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; font-size:0.9rem; }
+.footer-ask-info strong { color:var(--yellow); }
+.footer-sep { opacity:0.3; }
 .footer-inner {
   display:flex; justify-content:space-between; align-items:center;
-  flex-wrap:wrap; gap:20px;
+  flex-wrap:wrap; gap:20px; padding:0 20px;
 }
 .footer-brand { font-size:1rem; font-weight:700; color:#fff; margin-bottom:4px; }
 .footer-copy { font-size:0.78rem; opacity:0.5; }
@@ -634,6 +625,7 @@ img { max-width:100%; height:auto; display:block; }
 
   .footer-inner { flex-direction:column; text-align:center; }
   .footer-right { text-align:center; }
+  .section-ask { flex-direction:column; gap:6px; font-size:0.82rem; }
 }
 
 @media (max-width:480px) {

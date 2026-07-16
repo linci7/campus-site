@@ -11,6 +11,18 @@
       onerror="this.onerror=null;this.src='${fallback}'">`;
   }
 
+  // 咨询条 HTML
+  function askBar(dark) {
+    const cls = dark ? 'section-ask on-dark' : 'section-ask';
+    return `<div class="${cls}">
+      有其他问题可以咨询学长 💬
+      <span class="ask-sep">|</span>
+      微信：<strong>linci7</strong>
+      <span class="ask-sep">|</span>
+      手机：<strong>17350910159</strong>
+    </div>`;
+  }
+
   async function loadData() {
     try {
       const saved = localStorage.getItem('campus-site-data');
@@ -85,7 +97,6 @@
     $('#campusTitle').textContent = c.title;
     $('#campusSub').textContent = c.subtitle;
 
-    // 广告横幅
     const ban = $('#campusBanner');
     if (d.ads.enabled && d.ads.campusBanner.enabled) {
       ban.classList.add('show');
@@ -110,7 +121,11 @@
       </div>
     `).join('');
 
-    $('#campusGrid').addEventListener('click', e => {
+    // 咨询条
+    const grid = $('#campusGrid');
+    grid.insertAdjacentHTML('afterend', askBar(false));
+
+    grid.addEventListener('click', e => {
       const card = e.target.closest('.campus-card');
       if (!card) return;
       const imgs = c.cards.map(x => ({ src: x.image || x.fallback, fallback: x.fallback, cap: `${x.title} · ${x.desc}` }));
@@ -153,6 +168,9 @@
         </div>
       </div>
     `).join('');
+
+    // 咨询条
+    panels.insertAdjacentHTML('afterend', askBar(false));
 
     tabs.addEventListener('click', e => {
       const btn = e.target.closest('.dorm-tab');
@@ -200,6 +218,10 @@
         <a href="${d.ads.canteenSidebar.link}" target="_blank">立即领取</a>
       </div>`;
     }
+
+    // 咨询条
+    const layout = $('.canteen-layout');
+    layout.insertAdjacentHTML('afterend', askBar(false));
   }
 
   // ========== 新生攻略 ==========
@@ -213,11 +235,10 @@
         <div class="tip-icon">${item.icon}</div>
         <h3>${item.title}</h3>
         <p>${item.desc}</p>
-        <a href="${item.link || '#contact'}" class="tip-cta" ${item.link ? 'target="_blank"' : ''}>${item.cta} →</a>
+        <a href="${item.link || '#'}" class="tip-cta" ${item.link ? 'target="_blank"' : ''}>${item.cta} →</a>
       </div>
     `).join('');
 
-    // 广告卡
     if (d.ads.enabled && d.ads.tipsCard.enabled) {
       const a = d.ads.tipsCard;
       cards += `<div class="tip-card ad-tip fade-up">
@@ -229,7 +250,10 @@
       </div>`;
     }
 
-    $('#tipsGrid').innerHTML = cards;
+    const grid = $('#tipsGrid');
+    grid.innerHTML = cards;
+    // 咨询条（深色背景用 on-dark）
+    grid.insertAdjacentHTML('afterend', askBar(true));
   }
 
   // ========== 周边 ==========
@@ -255,16 +279,15 @@
       </div>`;
     }
 
-    $('#surGrid').innerHTML = cards;
+    const grid = $('#surGrid');
+    grid.innerHTML = cards;
+    grid.insertAdjacentHTML('afterend', askBar(false));
   }
 
-  // ========== 联系学长 ==========
-  function renderContact(d) {
-    const c = d.contact;
-    $('#contactSub').textContent = c.subtitle;
-    $('#wechatVal').textContent = c.wechat;
-    $('#phoneVal').textContent = c.phone;
-    $('#contactNote').textContent = c.note;
+  // ========== 页脚 ==========
+  function renderFooter(d) {
+    $('#footerWechat').textContent = d.contact.wechat;
+    $('#footerPhone').textContent = d.contact.phone;
     $('#footerCopy').textContent = d.site.footerText;
   }
 
@@ -323,17 +346,6 @@
     setTimeout(() => $$('.fade-up').forEach(el => obs.observe(el)), 100);
   }
 
-  // ========== 复制 ==========
-  window.copyText = function (id) {
-    const text = $(`#${id}`).textContent.trim();
-    navigator.clipboard.writeText(text).then(() => {
-      const btn = $(`#${id}`).closest('.contact-item').querySelector('.btn-copy');
-      btn.textContent = '已复制 ✓';
-      btn.classList.add('copied');
-      setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
-    });
-  };
-
   // ========== 初始化 ==========
   async function init() {
     const d = await loadData();
@@ -348,7 +360,7 @@
     renderCanteen(d);
     renderTips(d);
     renderSur(d);
-    renderContact(d);
+    renderFooter(d);
     renderMobileAd(d);
     initLB();
     initScroll();

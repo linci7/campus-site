@@ -144,14 +144,10 @@
     {"label": "宿舍", "target": "dormitory"},
     {"label": "食堂", "target": "canteen"},
     {"label": "新生攻略", "target": "tips"},
-    {"label": "周边", "target": "surroundings"},
-    {"label": "联系学长", "target": "contact"}
+    {"label": "周边", "target": "surroundings"}
   ],
   "contact": {
-    "title": "有问题找学长",
-    "subtitle": "校园卡、驾校、新生攻略、选专业… 有啥想问的直接加",
     "wechat": "linci7",
-    "phone": "17350910159",
-    "note": "加微信备注「新生」，学长拉你进新生群 🎉"
+    "phone": "17350910159"
   }
 }
